@@ -139,7 +139,7 @@ export default function AdminKaryaPage() {
           <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.3rem", marginBottom: "1.5rem" }}>
             {editId ? "Edit Karya" : "Upload Karya Baru"}
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               { name: "title", label: "Judul *", type: "text", required: true, onBlur: (e: any) => !editId && setForm(f => ({ ...f, slug: autoSlug(e.target.value) })) },
               { name: "slug", label: "Slug *", type: "text", required: true },
@@ -148,111 +148,113 @@ export default function AdminKaryaPage() {
               { name: "category", label: "Kategori", type: "text" },
               { name: "media", label: "Media / Bahan", type: "text" },
             ].map((f: any) => (
-              <div key={f.name}>
-                <label style={{ display: "block", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", marginBottom: "6px" }}>{f.label}</label>
-                <input name={f.name} type={f.type} className="input-field" value={form[f.name as keyof typeof form]} onChange={handleChange} onBlur={f.onBlur} required={f.required} />
+              <div key={f.name} className="flex flex-col">
+                <label className="text-[10px] tracking-widest uppercase text-gray-500 font-semibold mb-2">{f.label}</label>
+                <input name={f.name} type={f.type} className="w-full text-sm font-sans p-3 bg-white border border-[#EAEAEA] text-gray-900 focus:outline-none focus:border-[#7B8C73] focus:ring-1 focus:ring-[#7B8C73] rounded transition-colors" value={form[f.name as keyof typeof form]} onChange={handleChange} onBlur={f.onBlur} required={f.required} />
               </div>
             ))}
 
             {/* Media Uploads using new ImageUploader */}
-            <div style={{ gridColumn: "1/-1", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div className="col-span-1 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
               <ImageUploader value={form.thumbnail} onChange={(u) => setForm(f => ({...f, thumbnail: u}))} label="Thumbnail (Link / Upload Cover)" />
               <ImageUploader value={form.imageUrl} onChange={(u) => setForm(f => ({...f, imageUrl: u}))} label="Gambar Utama (Link / Upload)" />
-              <div style={{ gridColumn: "1/-1" }}>
+              <div className="col-span-1 md:col-span-2">
                 <ImageUploader value={form.videoUrl} onChange={(u) => setForm(f => ({...f, videoUrl: u}))} label="Video (Link YouTube/GDrive / Upload MP4)" accept="video/*" />
               </div>
             </div>
-            <div>
-              <label style={{ display: "block", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", marginBottom: "6px" }}>Tipe *</label>
-              <select name="type" className="input-field" value={form.type} onChange={handleChange}>
+
+            <div className="flex flex-col">
+              <label className="text-[10px] tracking-widest uppercase text-gray-500 font-semibold mb-2">Tipe *</label>
+              <select name="type" className="w-full text-sm font-sans p-3 bg-white border border-[#EAEAEA] text-gray-900 focus:outline-none focus:border-[#7B8C73] focus:ring-1 focus:ring-[#7B8C73] rounded transition-colors" value={form.type} onChange={handleChange}>
                 {["PHOTO", "VIDEO", "BLOG"].map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
-            <div>
-              <label style={{ display: "block", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", marginBottom: "6px" }}>Visibilitas</label>
-              <select name="visibility" className="input-field" value={form.visibility} onChange={handleChange}>
+            <div className="flex flex-col">
+              <label className="text-[10px] tracking-widest uppercase text-gray-500 font-semibold mb-2">Visibilitas</label>
+              <select name="visibility" className="w-full text-sm font-sans p-3 bg-white border border-[#EAEAEA] text-gray-900 focus:outline-none focus:border-[#7B8C73] focus:ring-1 focus:ring-[#7B8C73] rounded transition-colors" value={form.visibility} onChange={handleChange}>
                 <option value="PUBLIC">Public</option>
                 <option value="MEMBER_ONLY">Member Only</option>
               </select>
             </div>
           </div>
-          <div style={{ marginTop: "1rem" }}>
-            <label style={{ display: "block", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", marginBottom: "6px" }}>Caption / Deskripsi Singkat</label>
-            <textarea name="caption" className="input-field" rows={2} value={form.caption} onChange={handleChange} style={{ resize: "vertical" }} />
+          <div className="mt-6">
+            <label className="text-[10px] tracking-widest uppercase text-gray-500 font-semibold mb-2">Caption / Deskripsi Singkat</label>
+            <textarea name="caption" className="w-full text-sm font-sans p-3 bg-white border border-[#EAEAEA] text-gray-900 focus:outline-none focus:border-[#7B8C73] focus:ring-1 focus:ring-[#7B8C73] rounded transition-colors" rows={2} value={form.caption} onChange={handleChange} style={{ resize: "vertical" }} />
           </div>
-          <div style={{ marginTop: "1rem" }}>
-            <label style={{ display: "block", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", marginBottom: "6px" }}>Deskripsi / Konten Blog</label>
-            <textarea name={form.type === "BLOG" ? "content" : "description"} className="input-field" rows={6} value={form.type === "BLOG" ? form.content : form.description} onChange={handleChange} style={{ resize: "vertical", fontFamily: "monospace", fontSize: "13px" }} placeholder={form.type === "BLOG" ? "Tulis konten blog di sini..." : "Artist statement"} />
+          <div className="mt-6">
+            <label className="text-[10px] tracking-widest uppercase text-gray-500 font-semibold mb-2">Deskripsi / Konten Blog</label>
+            <textarea name={form.type === "BLOG" ? "content" : "description"} className="w-full text-sm font-sans p-3 bg-white border border-[#EAEAEA] text-gray-900 focus:outline-none focus:border-[#7B8C73] focus:ring-1 focus:ring-[#7B8C73] rounded transition-colors font-mono" rows={6} value={form.type === "BLOG" ? form.content : form.description} onChange={handleChange} style={{ resize: "vertical" }} placeholder={form.type === "BLOG" ? "Tulis konten blog di sini..." : "Artist statement"} />
           </div>
-          <div style={{ display: "flex", gap: "1rem", marginTop: "1.5rem" }}>
-            <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? "Menyimpan..." : (editId ? "Update" : "Simpan")}</button>
-            <button type="button" className="btn btn-ghost" onClick={() => { setShowForm(false); setEditId(null); setForm({ ...EMPTY_FORM }); }}>Batal</button>
+          <div className="flex flex-col md:flex-row gap-4 mt-8 pt-6 border-t border-[#EAEAEA]">
+            <button type="submit" className="md:flex-1 px-6 py-3 bg-gray-900 text-white font-sans text-xs uppercase tracking-widest font-semibold rounded hover:bg-[#BC5E48] transition-colors" disabled={saving}>{saving ? "Menyimpan..." : (editId ? "Update Karya" : "Simpan Karya")}</button>
+            <button type="button" className="px-6 py-3 bg-white border border-[#EAEAEA] text-gray-900 font-sans text-xs uppercase tracking-widest font-semibold rounded hover:border-[#BC5E48] transition-colors" onClick={() => { setShowForm(false); setEditId(null); setForm({ ...EMPTY_FORM }); }}>Batal</button>
           </div>
         </form>
       )}
 
       {/* Table */}
       {loading ? (
-        <div style={{ textAlign: "center", padding: "3rem", color: "var(--gray)" }}>Memuat...</div>
+        <div className="text-center p-12 text-gray-500 font-sans text-sm">Memuat data karya...</div>
       ) : (
-        <div style={{ background: "var(--black-soft)", border: "1px solid #222", borderRadius: "2px", overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <div className="bg-white border border-[#EAEAEA] rounded shadow-sm overflow-x-auto">
+          <table className="w-full min-w-[600px] border-collapse">
             <thead>
-              <tr style={{ borderBottom: "1px solid #222" }}>
+              <tr className="border-b border-[#EAEAEA] bg-gray-50">
                 {["Karya", "Tipe", "Visibilitas", "Tahun", "Aksi"].map((h) => (
-                  <th key={h} style={{ padding: "12px 16px", textAlign: "left", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", fontWeight: 500 }}>{h}</th>
+                  <th key={h} className="py-4 px-6 text-left text-[10px] uppercase tracking-widest text-gray-500 font-semibold">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {posts.map((p) => (
-                <tr key={p.id} style={{ borderBottom: "1px solid #1e1e1e", transition: "background 0.2s" }} className="table-row">
-                  <td style={{ padding: "12px 16px", display: "flex", alignItems: "center", gap: "12px" }}>
+                <tr key={p.id} className="border-b border-[#EAEAEA] last:border-0 hover:bg-gray-50 transition-colors">
+                  <td className="py-4 px-6 flex items-center gap-4">
                     {p.thumbnail && (
-                      <div style={{ width: "40px", height: "40px", borderRadius: "2px", overflow: "hidden", position: "relative", flexShrink: 0 }}>
+                      <div className="w-12 h-12 rounded bg-gray-100 overflow-hidden relative shrink-0 border border-[#EAEAEA]">
                         {p.thumbnail.toLowerCase().endsWith(".mp4") ? (
-                          <video src={p.thumbnail} autoPlay loop muted playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                          <video src={p.thumbnail} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover" />
                         ) : (
-                          <Image src={p.thumbnail} alt="" fill style={{ objectFit: "cover" }} />
+                          <Image src={p.thumbnail} alt="" fill className="object-cover" />
                         )}
                       </div>
                     )}
                     <div>
-                      <div style={{ fontSize: "13px", color: "var(--offwhite)" }}>{p.title}</div>
-                      {p.artistName && <div style={{ fontSize: "11px", color: "var(--gray)" }}>{p.artistName}</div>}
+                      <div className="text-sm font-medium text-gray-900 mb-1">{p.title}</div>
+                      {p.artistName && <div className="text-xs text-gray-500">{p.artistName}</div>}
                     </div>
                   </td>
-                  <td style={{ padding: "12px 16px" }}><span className="badge badge-maroon" style={{ fontSize: "9px" }}>{p.type}</span></td>
-                  <td style={{ padding: "12px 16px" }}><span className={`badge ${p.visibility === "PUBLIC" ? "badge-olive" : "badge-offwhite"}`} style={{ fontSize: "9px" }}>{p.visibility}</span></td>
-                  <td style={{ padding: "12px 16px", fontSize: "12px", color: "var(--gray)" }}>{p.year || "-"}</td>
-                  <td style={{ padding: "12px 16px" }}>
-                    <div style={{ display: "flex", gap: "8px" }}>
-                      <button onClick={() => handleEdit(p)} className="btn btn-outline" style={{ padding: "4px 12px", fontSize: "11px" }}>Edit</button>
-                      <button onClick={() => handleDelete(p.id)} style={{ padding: "4px 12px", fontSize: "11px", background: "none", border: "1px solid #333", color: "var(--gray)", cursor: "pointer", borderRadius: "2px", transition: "all 0.2s" }}>Hapus</button>
+                  <td className="py-4 px-6">
+                    <span className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] uppercase tracking-widest font-semibold inline-block">{p.type}</span>
+                  </td>
+                  <td className="py-4 px-6">
+                    <span className={`px-2 py-1 rounded text-[10px] uppercase tracking-widest font-semibold inline-block ${p.visibility === "PUBLIC" ? "bg-[#7B8C73]/10 text-[#7B8C73]" : "bg-[#BC5E48]/10 text-[#BC5E48]"}`}>
+                      {p.visibility}
+                    </span>
+                  </td>
+                  <td className="py-4 px-6 text-xs text-gray-500">{p.year || "-"}</td>
+                  <td className="py-4 px-6">
+                    <div className="flex gap-2">
+                      <button onClick={() => handleEdit(p)} className="px-3 py-1.5 border border-[#EAEAEA] bg-white text-gray-900 hover:border-[#7B8C73] rounded text-[10px] uppercase tracking-widest font-semibold transition-colors">Edit</button>
+                      <button onClick={() => handleDelete(p.id)} className="px-3 py-1.5 border border-[#EAEAEA] bg-white text-[#BC5E48] hover:border-[#BC5E48] hover:bg-[#BC5E48]/5 rounded text-[10px] uppercase tracking-widest font-semibold transition-colors">Hapus</button>
                     </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {posts.length === 0 && <div style={{ padding: "3rem", textAlign: "center", color: "var(--gray)" }}>Belum ada karya</div>}
+          {posts.length === 0 && <div className="p-12 text-center text-gray-500 text-sm font-sans">Belum ada karya.</div>}
         </div>
       )}
+
       {/* Toast Notification */}
       {toast.type && (
-        <div style={{
-          position: "fixed", bottom: "2rem", left: "2rem", zIndex: 9999,
-          background: toast.type === "success" ? "var(--olive)" : "var(--maroon)",
-          color: "var(--offwhite)", padding: "1rem 1.5rem", borderRadius: "4px",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.5)", fontFamily: "var(--font-sans)",
-          fontSize: "13px", display: "flex", alignItems: "center", gap: "12px",
-          animation: "fadeInUp 0.3s ease-out"
-        }}>
-          <span style={{ fontSize: "16px" }}>{toast.type === "success" ? "✅" : "⚠️"}</span>
-          <span>{toast.message}</span>
+        <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-8 z-50 px-6 py-4 rounded shadow-lg flex items-center gap-3 transition-all duration-300 transform border ${
+          toast.type === "success" ? "bg-[#7B8C73] border-[#7B8C73] text-white" : "bg-[#BC5E48] border-[#BC5E48] text-white"
+        }`}>
+          <span className="text-lg">{toast.type === "success" ? "✓" : "⚠"}</span>
+          <span className="font-sans text-sm">{toast.message}</span>
         </div>
       )}
-      <style>{`.table-row:hover { background: rgba(255,255,255,0.02); }`}</style>
     </div>
   );
 }

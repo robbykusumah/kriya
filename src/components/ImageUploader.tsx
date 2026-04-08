@@ -4,11 +4,11 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 
 interface ImageUploaderProps {
-  value: string;          // current URL value
-  onChange: (url: string) => void;  // callback when URL changes
+  value: string;
+  onChange: (url: string) => void;
   label?: string;
   hint?: string;
-  accept?: string;        // e.g. "image/*" or "image/*,video/*"
+  accept?: string;
 }
 
 export function ImageUploader({ value, onChange, label = "Foto / Media", hint, accept = "image/*" }: ImageUploaderProps) {
@@ -50,8 +50,8 @@ export function ImageUploader({ value, onChange, label = "Foto / Media", hint, a
   const isVideo = value && (value.endsWith(".mp4") || value.endsWith(".webm") || value.endsWith(".mov"));
 
   return (
-    <div style={{ marginBottom: "1.5rem" }}>
-      <label style={{ display: "block", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--gray-light)", marginBottom: "6px" }}>
+    <div className="mb-6 w-full">
+      <label className="block text-[10px] tracking-[0.15em] uppercase text-gray-500 font-semibold mb-2">
         {label}
       </label>
 
@@ -61,49 +61,44 @@ export function ImageUploader({ value, onChange, label = "Foto / Media", hint, a
         onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        style={{
-          border: `2px dashed ${isDragging ? "var(--magenta)" : value ? "var(--green)" : "#333"}`,
-          borderRadius: "4px",
-          padding: "1.5rem",
-          textAlign: "center",
-          cursor: uploading ? "wait" : "pointer",
-          background: isDragging ? "rgba(233,67,157,0.05)" : value ? "rgba(30,204,111,0.04)" : "var(--black-soft)",
-          transition: "all 0.2s ease",
-          position: "relative",
-          minHeight: "120px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "8px",
-        }}
+        className={`relative flex flex-col items-center justify-center gap-2 p-6 min-h-[120px] rounded-md text-center transition-all duration-300 ${
+          uploading ? "cursor-wait" : "cursor-pointer"
+        } ${
+          isDragging 
+            ? "border-2 border-dashed border-[#BC5E48] bg-[#BC5E48]/5" 
+            : value 
+              ? "border border-solid border-[#EAEAEA] bg-gray-50" 
+              : "border-2 border-dashed border-gray-300 bg-white hover:border-[#7B8C73] hover:bg-gray-50"
+        }`}
       >
         {uploading ? (
-          <>
-            <div style={{ width: "32px", height: "32px", border: "2px solid var(--magenta)", borderTopColor: "transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-            <span style={{ fontSize: "12px", color: "var(--gray-light)" }}>Mengupload...</span>
-          </>
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-8 h-8 rounded-full border-2 border-[#BC5E48] border-t-transparent animate-spin" />
+            <span className="text-xs font-sans text-gray-500">Mengunggah...</span>
+          </div>
         ) : value ? (
-          <>
+          <div className="flex flex-col items-center w-full">
             {isVideo ? (
-              <video src={value} style={{ maxHeight: "160px", maxWidth: "100%", objectFit: "contain", borderRadius: "2px" }} />
+              <video src={value} className="max-h-40 max-w-full rounded object-contain" controls />
             ) : (
-              <div style={{ position: "relative", width: "100%", maxHeight: "180px", overflow: "hidden", borderRadius: "2px" }}>
-                <Image src={value} alt="Preview" width={600} height={180} style={{ objectFit: "cover", width: "100%", height: "180px" }} unoptimized />
+              <div className="relative w-full h-40 rounded overflow-hidden shadow-sm">
+                <Image src={value} alt="Preview" fill className="object-contain" unoptimized />
               </div>
             )}
-            <span style={{ fontSize: "11px", color: "var(--green)", marginTop: "4px" }}>✓ File terupload — klik untuk ganti</span>
-          </>
+            <span className="text-[10px] font-sans font-bold text-[#7B8C73] mt-3 uppercase tracking-widest bg-[#7B8C73]/10 px-2 py-0.5 rounded">
+              ✓ File Aktif — Klik untuk Mengganti
+            </span>
+          </div>
         ) : (
-          <>
-            <div style={{ fontSize: "28px" }}>📁</div>
-            <div style={{ fontSize: "13px", color: "var(--offwhite-dim)", fontWeight: 600 }}>
+          <div className="flex flex-col items-center">
+            <div className="text-3xl mb-2 opacity-50">📁</div>
+            <div className="text-xs font-sans text-gray-900 font-semibold mb-1">
               Klik atau seret file ke sini
             </div>
-            <div style={{ fontSize: "11px", color: "var(--gray)" }}>
-              {accept.includes("video") ? "Gambar atau video" : "Format gambar"}: JPG, PNG, WEBP{accept.includes("video") ? ", MP4" : ""}
+            <div className="text-[10px] text-gray-500 uppercase tracking-widest">
+              {accept.includes("video") ? "Gambar/Video" : "Format Gambar"}: JPG, PNG, WEBP{accept.includes("video") ? ", MP4" : ""}
             </div>
-          </>
+          </div>
         )}
 
         <input
@@ -111,42 +106,28 @@ export function ImageUploader({ value, onChange, label = "Foto / Media", hint, a
           type="file"
           accept={accept}
           onChange={handleFileInput}
-          style={{ display: "none" }}
+          className="hidden"
         />
       </div>
 
       {/* URL manual fallback */}
-      <div style={{ marginTop: "8px", display: "flex", gap: "8px", alignItems: "center" }}>
-        <span style={{ fontSize: "10px", color: "var(--gray)", whiteSpace: "nowrap", letterSpacing: "0.05em" }}>atau URL:</span>
+      <div className="mt-3 flex items-center gap-3">
+        <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold whitespace-nowrap">Atau Tautan:</span>
         <input
           type="url"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://..."
-          style={{
-            flex: 1,
-            padding: "6px 10px",
-            background: "var(--black-muted)",
-            border: "1px solid #2a2a2a",
-            color: "var(--offwhite)",
-            fontFamily: "var(--font-sans)",
-            fontSize: "12px",
-            outline: "none",
-            borderRadius: "2px",
-          }}
+          className="flex-1 w-full p-2 bg-white border border-[#EAEAEA] text-gray-900 text-xs font-sans rounded focus:outline-none focus:border-[#7B8C73] focus:ring-1 focus:ring-[#7B8C73] transition-colors"
         />
       </div>
 
       {uploadError && (
-        <div style={{ marginTop: "6px", fontSize: "12px", color: "var(--magenta)" }}>⚠ {uploadError}</div>
+        <div className="mt-2 text-xs text-[#BC5E48] font-medium">⚠ {uploadError}</div>
       )}
       {hint && !uploadError && (
-        <div style={{ marginTop: "4px", fontSize: "11px", color: "var(--gray)" }}>{hint}</div>
+        <div className="mt-2 text-[10px] text-gray-400 uppercase tracking-widest">{hint}</div>
       )}
-
-      <style>{`
-        @keyframes spin { to { transform: rotate(360deg); } }
-      `}</style>
     </div>
   );
 }

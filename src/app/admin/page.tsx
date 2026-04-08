@@ -12,55 +12,53 @@ export default async function AdminPage() {
   ]);
 
   const stats = [
-    { label: "Total Karya", value: karyaCount, href: "/admin/karya",       icon: "◉", color: "var(--maroon)" },
-    { label: "Prestasi",    value: prestasiCount, href: "/admin/prestasi",  icon: "◆", color: "var(--olive-light)" },
-    { label: "Produk",      value: productCount, href: "/admin/marketplace", icon: "◇", color: "var(--maroon)" },
-    { label: "Users",       value: userCount,    href: "/admin/users",      icon: "○", color: "var(--olive-light)" },
+    { label: "Total Karya", value: karyaCount, href: "/admin/karya",       icon: "◉" },
+    { label: "Prestasi",    value: prestasiCount, href: "/admin/prestasi",  icon: "◆" },
+    { label: "Produk Seni", value: productCount, href: "/admin/marketplace", icon: "◇" },
+    { label: "Anggota",     value: userCount,    href: "/admin/users",      icon: "○" },
   ];
 
   return (
-    <div>
-      <div style={{ marginBottom: "2.5rem" }}>
-        <div style={{ fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--maroon)", marginBottom: "6px" }}>Dashboard</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.2rem", lineHeight: 1.2 }}>Overview</h1>
+    <div className="max-w-screen-xl mx-auto">
+      {/* Header */}
+      <div className="mb-10">
+        <h1 className="font-serif text-4xl text-gray-900 leading-tight">Ikhtisar Platform</h1>
+        <p className="font-sans text-sm text-gray-500 mt-2">Ringkasan aktivitas dan karya di dalam komunitas Terikat Kriya.</p>
       </div>
 
-      {/* Stats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1rem", marginBottom: "2.5rem" }}>
+      {/* Stats Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
         {stats.map((s) => (
-          <Link key={s.label} href={s.href} className="card-hover" style={{
-            display: "block", background: "var(--black-soft)", border: "1px solid #222",
-            padding: "1.5rem", borderRadius: "2px", textDecoration: "none",
-          }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
-              <span style={{ fontSize: "20px", color: s.color }}>{s.icon}</span>
-              <span style={{ fontSize: "10px", color: "var(--gray)", letterSpacing: "0.1em", textTransform: "uppercase" }}>View →</span>
+          <Link key={s.label} href={s.href} className="group block bg-white border border-[#EAEAEA] hover:border-[#BC5E48] rounded-md p-6 transition-colors duration-300">
+            <div className="flex justify-between items-start mb-6">
+              <span className="text-xl text-[#7B8C73] group-hover:text-[#BC5E48] transition-colors">{s.icon}</span>
+              <span className="font-sans text-[10px] uppercase tracking-widest text-gray-400 group-hover:text-[#BC5E48] font-semibold transition-colors">Buka &rarr;</span>
             </div>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.5rem", color: "var(--offwhite)", lineHeight: 1 }}>{s.value}</div>
-            <div style={{ fontSize: "11px", color: "var(--gray-light)", marginTop: "6px", letterSpacing: "0.05em" }}>{s.label}</div>
+            <div className="font-serif text-5xl text-gray-900 mb-2">{s.value}</div>
+            <div className="font-sans text-xs uppercase tracking-widest text-gray-500 font-semibold">{s.label}</div>
           </Link>
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
         {/* Recent Karya */}
-        <div style={{ background: "var(--black-soft)", border: "1px solid #222", borderRadius: "2px", padding: "1.5rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.2rem" }}>
-            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.1rem" }}>Karya Terbaru</h2>
-            <Link href="/admin/karya" style={{ fontSize: "11px", color: "var(--maroon)", textDecoration: "none" }}>Lihat semua →</Link>
+        <div className="bg-white border border-[#EAEAEA] rounded-md p-8">
+          <div className="flex justify-between items-center mb-6 border-b border-[#EAEAEA] pb-4">
+            <h2 className="font-serif text-2xl text-gray-900">Arsip Terbaru</h2>
+            <Link href="/admin/karya" className="font-sans text-[11px] uppercase tracking-widest text-[#7B8C73] hover:text-gray-900 font-semibold transition-colors">Lihat Semua</Link>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+          <div className="flex flex-col">
             {recentKarya.map((k) => (
-              <div key={k.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: "0.8rem", borderBottom: "1px solid #1e1e1e" }}>
+              <div key={k.id} className="flex justify-between items-center py-4 border-b border-[#EAEAEA] last:border-0 hover:bg-gray-50 transition-colors px-2 -mx-2 rounded">
                 <div>
-                  <div style={{ fontSize: "13px", color: "var(--offwhite)", marginBottom: "2px" }}>{k.title}</div>
-                  <div style={{ display: "flex", gap: "6px" }}>
-                    <span className="badge badge-maroon" style={{ fontSize: "9px" }}>{k.type}</span>
-                    {k.visibility === "MEMBER_ONLY" && <span className="badge badge-olive" style={{ fontSize: "9px" }}>Member</span>}
+                  <div className="font-sans text-sm font-medium text-gray-900 mb-1.5">{k.title}</div>
+                  <div className="flex gap-2">
+                    <span className="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-[10px] uppercase tracking-widest font-semibold">{k.type}</span>
+                    {k.visibility === "MEMBER_ONLY" && <span className="bg-[#BC5E48]/10 text-[#BC5E48] px-2 py-0.5 rounded text-[10px] uppercase tracking-widest font-semibold">Internal</span>}
                   </div>
                 </div>
-                <span style={{ fontSize: "11px", color: "var(--gray)" }}>
-                  {new Date(k.createdAt).toLocaleDateString("id-ID")}
+                <span className="font-sans text-xs text-gray-400">
+                  {new Date(k.createdAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })}
                 </span>
               </div>
             ))}
@@ -68,32 +66,40 @@ export default async function AdminPage() {
         </div>
 
         {/* Recent Users */}
-        <div style={{ background: "var(--black-soft)", border: "1px solid #222", borderRadius: "2px", padding: "1.5rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.2rem" }}>
-            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.1rem" }}>User Terbaru</h2>
-            <Link href="/admin/users" style={{ fontSize: "11px", color: "var(--maroon)", textDecoration: "none" }}>Lihat semua →</Link>
+        <div className="bg-white border border-[#EAEAEA] rounded-md p-8">
+          <div className="flex justify-between items-center mb-6 border-b border-[#EAEAEA] pb-4">
+            <h2 className="font-serif text-2xl text-gray-900">Anggota Baru</h2>
+            <Link href="/admin/users" className="font-sans text-[11px] uppercase tracking-widest text-[#7B8C73] hover:text-gray-900 font-semibold transition-colors">Lihat Semua</Link>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+          <div className="flex flex-col">
             {recentUsers.map((u) => (
-              <div key={u.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: "0.8rem", borderBottom: "1px solid #1e1e1e" }}>
+              <div key={u.id} className="flex justify-between items-center py-4 border-b border-[#EAEAEA] last:border-0 hover:bg-gray-50 transition-colors px-2 -mx-2 rounded">
                 <div>
-                  <div style={{ fontSize: "13px", color: "var(--offwhite)", marginBottom: "2px" }}>{u.name}</div>
-                  <div style={{ fontSize: "11px", color: "var(--gray)" }}>{u.email}</div>
+                  <div className="font-sans text-sm font-medium text-gray-900 mb-1">{u.name}</div>
+                  <div className="font-sans text-xs text-gray-500">{u.email}</div>
                 </div>
-                <span className={`badge ${u.role === "ADMIN" ? "badge-maroon" : "badge-offwhite"}`} style={{ fontSize: "9px" }}>{u.role}</span>
+                <span className={`px-2 py-0.5 rounded text-[10px] uppercase tracking-widest font-semibold ${u.role === "ADMIN" ? "bg-[#7B8C73]/10 text-[#7B8C73]" : "bg-gray-100 text-gray-600"}`}>
+                  {u.role === "ADMIN" ? "Admin" : "Anggota"}
+                </span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Quick actions */}
-      <div style={{ marginTop: "2rem", padding: "1.5rem", background: "var(--black-soft)", border: "1px solid #222", borderRadius: "2px" }}>
-        <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gray)", marginBottom: "1rem" }}>Aksi Cepat</div>
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-          <Link href="/admin/karya" className="btn btn-primary" style={{ fontSize: "12px", padding: "8px 20px" }}>+ Upload Karya</Link>
-          <Link href="/admin/prestasi" className="btn btn-outline" style={{ fontSize: "12px", padding: "8px 20px" }}>+ Tambah Prestasi</Link>
-          <Link href="/admin/marketplace" className="btn btn-outline" style={{ fontSize: "12px", padding: "8px 20px" }}>+ Tambah Produk</Link>
+      {/* Quick Actions */}
+      <div className="bg-gray-50 rounded-md p-8 border border-[#EAEAEA]">
+        <div className="font-sans text-[10px] uppercase tracking-widest text-gray-400 font-semibold mb-4">Aksi Eksekutif</div>
+        <div className="flex flex-wrap gap-4">
+          <Link href="/admin/karya" className="px-6 py-3 bg-gray-900 text-white font-sans text-xs uppercase tracking-widest font-semibold rounded shadow-sm hover:bg-[#BC5E48] transition-colors">
+            + Unggah Karya
+          </Link>
+          <Link href="/admin/prestasi" className="px-6 py-3 bg-white border border-[#EAEAEA] text-gray-900 font-sans text-xs uppercase tracking-widest font-semibold rounded hover:border-gray-900 transition-colors">
+            + Tambah Prestasi
+          </Link>
+          <Link href="/admin/marketplace" className="px-6 py-3 bg-white border border-[#EAEAEA] text-gray-900 font-sans text-xs uppercase tracking-widest font-semibold rounded hover:border-gray-900 transition-colors">
+            + Rilis Produk
+          </Link>
         </div>
       </div>
     </div>

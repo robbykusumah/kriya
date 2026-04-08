@@ -42,104 +42,95 @@ export default function KaryaPage() {
   }, [filter]);
 
   return (
-    <>
-      {/* Header */}
-      <section style={{ paddingTop: "140px", paddingBottom: "3rem", paddingLeft: "3rem", paddingRight: "3rem" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <div className="section-label">Galeri</div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "2rem" }}>
-            <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1, letterSpacing: "-0.03em" }}>
-              Karya &amp;<br /><em style={{ color: "var(--maroon)" }}>Ekspresi</em>
-            </h1>
-            {/* Filter Tabs */}
-            <div style={{ display: "flex", gap: "4px", background: "var(--black-soft)", padding: "4px", borderRadius: "3px", border: "1px solid #222" }}>
-              {TABS.map((tab) => (
-                <button
-                  key={tab.key}
-                  onClick={() => setFilter(tab.key)}
-                  style={{
-                    padding: "8px 20px",
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "12px",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    border: "none",
-                    cursor: "pointer",
-                    borderRadius: "2px",
-                    transition: "all 0.2s",
-                    background: filter === tab.key ? "var(--maroon)" : "transparent",
-                    color: filter === tab.key ? "var(--offwhite)" : "var(--gray-light)",
-                  }}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+    <div className="bg-[#FAF9F5] min-h-screen text-[#1A1A1A]">
+      {/* ── HEADER ────────────────────────────────────────── */}
+      <section className="pt-36 pb-20 px-6 md:px-12 max-w-screen-xl mx-auto">
+        <span className="font-sans text-[11px] font-semibold tracking-widest uppercase text-gray-400 mb-6 block">Koleksi Terbuka</span>
+        
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 border-b border-[#EAEAEA] pb-12">
+          <h1 className="font-serif text-5xl md:text-7xl leading-none text-gray-900 tracking-tight">
+            Karya &amp;<br />
+            <em className="text-[#BC5E48] font-normal not-italic">Ekspresi</em>
+          </h1>
+          
+          {/* FSRD Elegant Tabs */}
+          <div className="flex flex-wrap items-center gap-2">
+            {TABS.map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setFilter(tab.key)}
+                className={`px-5 py-2 rounded-sm font-sans text-xs tracking-widest uppercase transition-all duration-300 ${
+                  filter === tab.key 
+                    ? "bg-[#7B8C73] text-white font-medium" 
+                    : "bg-transparent text-gray-500 hover:text-gray-900"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Gallery */}
-      <section style={{ padding: "0 3rem 6rem", maxWidth: "1200px", margin: "0 auto" }}>
+      {/* ── MASONRY GALLERY ────────────────────────────────────────── */}
+      <section className="px-6 md:px-12 pb-32 max-w-screen-xl mx-auto">
         {loading ? (
-          <div style={{ textAlign: "center", padding: "6rem", color: "var(--gray)" }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.2rem" }}>Memuat karya...</div>
+          <div className="py-32 flex justify-center items-center">
+            <span className="font-serif text-2xl text-gray-400 italic">Membuka arsip seni...</span>
           </div>
         ) : posts.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "6rem", color: "var(--gray)" }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.2rem" }}>Belum ada karya</div>
+          <div className="py-32 flex justify-center items-center">
+            <span className="font-serif text-2xl text-gray-400 italic">Belum ada karya untuk label ini.</span>
           </div>
         ) : (
-          <div className="masonry-grid">
+          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
             {posts.map((post, i) => {
               const imgSrc = post.thumbnail || post.imageUrl || `https://picsum.photos/seed/${post.id}/600/800`;
               const isMp4 = imgSrc.toLowerCase().endsWith(".mp4");
-              const heights = ["120%", "80%", "100%", "140%", "90%"];
-              const h = heights[i % heights.length];
+              
+              // Dynamic pseudo-random heights to guarantee masonry staggered look
+              const aspectRatios = ["aspect-[3/4]", "aspect-square", "aspect-[4/5]", "aspect-[2/3]", "aspect-[3/5]"];
+              const ratioClass = aspectRatios[i % aspectRatios.length];
+
               return (
-                <div key={post.id} className="masonry-item animate-fadeInUp" style={{ animationDelay: `${(i % 6) * 0.07}s` }}>
-                  <Link href={`/karya/${post.slug}`}>
-                    <div className="gallery-card" style={{ borderRadius: "2px" }}>
-                      <div style={{ position: "relative", paddingBottom: h, overflow: "hidden" }}>
-                        {isMp4 ? (
-                          <video src={imgSrc} autoPlay loop muted playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-                        ) : (
-                          <Image src={imgSrc} alt={post.title} fill style={{ objectFit: "cover" }} />
-                        )}
-                        {post.visibility === "MEMBER_ONLY" && (
-                          <div style={{
-                            position: "absolute", top: "12px", right: "12px",
-                            background: "rgba(17,17,17,0.85)", backdropFilter: "blur(6px)",
-                            padding: "4px 10px", borderRadius: "2px",
-                            fontFamily: "var(--font-sans)", fontSize: "9px",
-                            letterSpacing: "0.12em", textTransform: "uppercase",
-                            color: "var(--maroon)", border: "1px solid var(--maroon)",
-                          }}>
-                            🔒 Member
-                          </div>
-                        )}
-                        {post.type === "VIDEO" && (
-                          <div style={{
-                            position: "absolute", inset: 0, display: "flex",
-                            alignItems: "center", justifyContent: "center",
-                            background: "rgba(17,17,17,0.3)",
-                          }}>
-                            <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                              <span style={{ fontSize: "18px", marginLeft: "3px" }}>▶</span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      <div className="gallery-card-overlay">
-                        <div>
-                          <div className="badge badge-maroon" style={{ marginBottom: "6px" }}>{post.type}</div>
-                          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1rem", color: "var(--offwhite)" }}>{post.title}</div>
-                          {post.artistName && (
-                            <div style={{ fontSize: "11px", color: "var(--gray-light)", marginTop: "4px" }}>{post.artistName}{post.year ? ` · ${post.year}` : ""}</div>
-                          )}
+                <div key={post.id} className="break-inside-avoid">
+                  <Link href={`/karya/${post.slug}`} className="group relative block rounded-md overflow-hidden bg-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-500">
+                    
+                    <div className={`relative w-full ${ratioClass} overflow-hidden`}>
+                      {isMp4 ? (
+                        <video src={imgSrc} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                      ) : (
+                        <Image src={imgSrc} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                      )}
+
+                      {/* Video Indicator */}
+                      {post.type === "VIDEO" && (
+                        <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white z-10">
+                          <span className="text-sm ml-1">▶</span>
                         </div>
+                      )}
+                      
+                      {/* Security / Member Area Badge */}
+                      {post.visibility === "MEMBER_ONLY" && (
+                        <div className="absolute top-4 right-4 px-3 py-1.5 bg-[#1A1A1A]/80 backdrop-blur-sm rounded text-[9px] tracking-widest uppercase font-semibold text-[#BC5E48] border border-[#BC5E48]/30 z-10">
+                          🔒 Internal
+                        </div>
+                      )}
+
+                      {/* Elaborate Aesthetic Hover Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <span className="inline-block px-2 py-1 bg-[#BC5E48] text-white text-[9px] uppercase tracking-widest font-semibold rounded-sm mb-3 w-max">
+                          {post.type}
+                        </span>
+                        <h3 className="font-serif text-2xl text-white mb-1 leading-tight drop-shadow-sm">{post.title}</h3>
+                        {post.artistName && (
+                          <p className="font-sans text-sm text-gray-200 font-light drop-shadow-sm">
+                            {post.artistName}{post.year ? ` • ${post.year}` : ""}
+                          </p>
+                        )}
                       </div>
                     </div>
+
                   </Link>
                 </div>
               );
@@ -147,6 +138,6 @@ export default function KaryaPage() {
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }
